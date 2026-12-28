@@ -1,6 +1,7 @@
 package com.example.wechatnotifyreader;
 
 import android.content.Context;
+import android.content.Intent;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
 import android.media.RingtoneManager;
@@ -53,6 +54,9 @@ final class AlertPlayer {
             player.setLooping(true);
             player.setOnErrorListener((mp, what, extra) -> {
                 stop();
+                Intent intent = new Intent(WechatNotificationListener.ACTION_WECHAT_EVENT);
+                intent.setPackage(appContext.getPackageName());
+                appContext.sendBroadcast(intent);
                 return true;
             });
             player.prepare();

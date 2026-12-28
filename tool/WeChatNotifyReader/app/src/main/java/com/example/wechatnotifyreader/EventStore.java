@@ -8,7 +8,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 final class EventStore {
     private static final String PREFS_NAME = "wechat_notification_events";
@@ -48,6 +50,22 @@ final class EventStore {
         }
 
         return result;
+    }
+
+    static synchronized List<String> listKnownTitles(Context context) {
+        List<NotificationEvent> events = list(context);
+        Set<String> titles = new LinkedHashSet<>();
+        for (NotificationEvent event : events) {
+            if (event.title == null) {
+                continue;
+            }
+            String title = event.title.trim();
+            if (title.isEmpty() || "模拟联系人".equals(title)) {
+                continue;
+            }
+            titles.add(title);
+        }
+        return new ArrayList<>(titles);
     }
 
     private static SharedPreferences prefs(Context context) {

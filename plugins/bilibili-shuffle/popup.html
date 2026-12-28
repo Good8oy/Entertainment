@@ -19,7 +19,14 @@
         <span class="toggle-dot" aria-hidden="true"></span>
         <span id="toggle-label">正在读取…</span>
       </button>
-      <p class="hint">开启后，在 B 站播放页右下角查看列表状态。</p>
+      <label class="panel-setting">右下角面板
+        <select id="panel-mode">
+          <option value="expanded">展开</option>
+          <option value="collapsed">收起</option>
+          <option value="hidden">隐藏</option>
+        </select>
+      </label>
+      <p class="hint">收起或隐藏面板后，乱序播放仍会继续。</p>
     </main>
     <script src="popup.js"></script>
   </body>

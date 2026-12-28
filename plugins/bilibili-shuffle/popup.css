@@ -6,6 +6,8 @@
 }
 
 body { width: 290px; margin: 0; }
+.panel-setting { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 13px; }
+#panel-mode { padding: 5px 10px; border: 1px solid #dfe3e8; border-radius: 7px; font: inherit; }
 .popup { padding: 18px; }
 .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .brand-icon {

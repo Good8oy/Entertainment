@@ -15,6 +15,22 @@
   backdrop-filter: blur(14px);
 }
 #bilibili-shuffle-panel * { box-sizing: border-box; }
+#bilibili-shuffle-panel .shuffle-heading button {
+  border: 0;
+  border-radius: 6px;
+  padding: 5px;
+  background: transparent;
+  color: #c4cad2;
+  font: 12px/1.4 sans-serif;
+  cursor: pointer;
+}
+#bilibili-shuffle-panel .shuffle-heading button:hover { background: #40464d; color: white; }
+#bilibili-shuffle-panel .shuffle-count { margin-right: auto; }
+#bilibili-shuffle-panel[data-mode="collapsed"] { width: fit-content; padding: 5px 9px; }
+#bilibili-shuffle-panel[data-mode="collapsed"] .shuffle-heading { margin: 0; }
+#bilibili-shuffle-panel[data-mode="collapsed"] .shuffle-count,
+#bilibili-shuffle-panel[data-mode="collapsed"] .shuffle-status,
+#bilibili-shuffle-panel[data-mode="collapsed"] .shuffle-button { display: none; }
 #bilibili-shuffle-panel .shuffle-heading {
   display: flex;
   align-items: center;

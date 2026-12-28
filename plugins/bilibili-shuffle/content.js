@@ -25,6 +25,7 @@
   const PLAYABLE_PATH = /^\/(video\/(?:BV[\w]+|av\d+)|bangumi\/play\/(?:ep\d+|ss\d+))\/?$/i;
   const boundVideos = new WeakSet();
   let enabled = false;
+  let panelMode = "expanded";
   let panel;
   let statusElement;
   let countElement;
@@ -329,7 +330,9 @@
     panel = document.createElement("section");
     panel.id = "bilibili-shuffle-panel";
     panel.setAttribute("aria-label", "Bilibili 乱序播放");
-    panel.innerHTML = '<div class="shuffle-heading"><span>乱序播放</span><span class="shuffle-count"></span></div>' +
+    panel.innerHTML = '<div class="shuffle-heading"><span>乱序播放</span><span class="shuffle-count"></span>' +
+      '<button type="button" class="shuffle-fold"></button>' +
+      '<button type="button" class="shuffle-hide" title="可从扩展图标恢复面板">隐藏</button></div>' +
       '<p class="shuffle-status" role="status" aria-live="polite"></p>' +
       '<button class="shuffle-button" type="button">随机播放下一条</button>';
     document.documentElement.append(panel);
@@ -337,16 +340,30 @@
     countElement = panel.querySelector(".shuffle-count");
     nextButton = panel.querySelector(".shuffle-button");
     nextButton.addEventListener("click", () => playNext(true));
+    panel.querySelector(".shuffle-fold").addEventListener("click", () => {
+      chrome.storage.local.set({ panelMode: panelMode === "collapsed" ? "expanded" : "collapsed" });
+    });
+    panel.querySelector(".shuffle-hide").addEventListener("click", () => {
+      chrome.storage.local.set({ panelMode: "hidden" });
+    });
   }
 
   function updatePanel() {
-    if (!enabled) {
+    if (!enabled || panelMode === "hidden") {
       panel?.remove();
       panel = null;
       return;
     }
 
     makePanel();
+    const collapsed = panelMode === "collapsed";
+    if (panel.dataset.mode !== panelMode) {
+      panel.dataset.mode = panelMode;
+      const fold = panel.querySelector(".shuffle-fold");
+      fold.textContent = collapsed ? "展开" : "收起";
+      fold.setAttribute("aria-expanded", String(!collapsed));
+    }
+    if (collapsed) return;
     const playlistKey = currentPlaylistKey();
     const apiReady = playlistKey && playlistKey.toLowerCase() === apiCacheKey.toLowerCase() && apiPlaylist.length > 1;
     const apiFailed = playlistKey && playlistKey.toLowerCase() === apiErrorKey.toLowerCase();
@@ -465,12 +482,17 @@
     refreshTimer = setTimeout(refresh, 180);
   }
 
-  chrome.storage.local.get({ [STORAGE_KEY]: false }, (data) => {
+  chrome.storage.local.get({ [STORAGE_KEY]: false, panelMode: "expanded" }, (data) => {
+    panelMode = data.panelMode;
     enabled = Boolean(data[STORAGE_KEY]);
     refresh();
   });
 
   chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.panelMode) {
+      panelMode = changes.panelMode.newValue || "expanded";
+      updatePanel();
+    }
     if (area === "local" && changes[STORAGE_KEY]) {
       enabled = Boolean(changes[STORAGE_KEY].newValue);
       refresh();

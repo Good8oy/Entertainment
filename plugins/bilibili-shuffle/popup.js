@@ -6,7 +6,14 @@ function render(enabled) {
   toggleLabel.textContent = enabled ? "乱序播放：已开启" : "乱序播放：已关闭";
 }
 
-chrome.storage.local.get({ enabled: false }, ({ enabled }) => render(enabled));
+const panelSelect = document.querySelector("#panel-mode");
+chrome.storage.local.get({ enabled: false, panelMode: "expanded" }, ({ enabled, panelMode }) => {
+  render(enabled);
+  panelSelect.value = panelMode;
+});
+panelSelect.addEventListener("change", () => {
+  chrome.storage.local.set({ panelMode: panelSelect.value });
+});
 
 toggleButton.addEventListener("click", async () => {
   const { enabled = false } = await chrome.storage.local.get("enabled");

@@ -1,5 +1,22 @@
 # 简体中文版开场 · 逐帧轮廓重绘
 
+## 成片预览
+
+**PUKEY GODDESS SHOT TRICK**　·　40.54 秒　·　24 帧/秒　·　立体声
+
+https://github.com/user-attachments/assets/2286f3cf-f6d3-4321-accd-58078d66d26f
+
+[下载 1080p 成片（160 MB）](https://github.com/Good8oy/Entertainment/raw/refs/heads/main/Video/PUKEY_GODDESS_SHOT_TRICK/media/SC_Redrawn.mp4) · [单独打开 720p 带声预览](https://github.com/user-attachments/assets/2286f3cf-f6d3-4321-accd-58078d66d26f)
+
+<details>
+<summary>展开全片无声动图（4.2 MB）</summary>
+
+![简体中文开场重绘全片](media/SC_Preview.webp)
+
+</details>
+
+## 制作说明
+
 本工程以用户提供的影片为直接描摹依据。图像、文字、演出、歌词和音乐均沿用原作表达。这里的“重绘”指程序用轮廓和色阶重新渲染，没有重新设计角色或逐张手绘。声音是参考录音的频谱重合成，保留人声及伴奏的录音特征。
 
 ## 从仓库重新渲染

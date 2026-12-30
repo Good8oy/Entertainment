@@ -5,9 +5,9 @@ REAPER 多轨工程，119 BPM，4/4，16 个段落，时长 3 分 31.69 秒。
 | 文件 | 内容 |
 | --- | --- |
 | [Ink-II.rpp](Ink-II.rpp) | REAPER 工程 |
-| [Ink-II.mid](Ink-II.mid?raw=true) | 12 条乐器轨的 MIDI |
-| [Ink-II.mp3](Renders/Ink-II.mp3?raw=true) | 320 kbps MP3 试听 |
-| [Ink-II.wav](Renders/Ink-II.wav?raw=true) | 44.1 kHz / 24 bit 立体声 WAV |
+| [Ink-II.mid](https://raw.githubusercontent.com/Good8oy/Entertainment/main/music/Ink-II/Ink-II.mid) | 12 条乐器轨的 MIDI |
+| [Ink-II.mp3](https://raw.githubusercontent.com/Good8oy/Entertainment/main/music/Ink-II/Renders/Ink-II.mp3) | 320 kbps · [在线试听](https://cdn.jsdelivr.net/gh/Good8oy/Entertainment@main/music/Ink-II/Renders/Ink-II.mp3) · [下载 MP3](https://raw.githubusercontent.com/Good8oy/Entertainment/main/music/Ink-II/Renders/Ink-II.mp3) |
+| [Ink-II.wav](https://raw.githubusercontent.com/Good8oy/Entertainment/main/music/Ink-II/Renders/Ink-II.wav) | 44.1 kHz / 24 bit 立体声 WAV |
 
 ## 打开工程
 

@@ -6,7 +6,7 @@
 
 https://github.com/user-attachments/assets/2286f3cf-f6d3-4321-accd-58078d66d26f
 
-[下载 1080p 成片（160 MB）](https://github.com/Good8oy/Entertainment/raw/refs/heads/main/Video/PUKEY_GODDESS_SHOT_TRICK/media/SC_Redrawn.mp4) · [单独打开 720p 带声预览](https://github.com/user-attachments/assets/2286f3cf-f6d3-4321-accd-58078d66d26f)
+上方播放器提供 720p 全片预览。[下载 1080p 成片（160 MB）](https://github.com/Good8oy/Entertainment/raw/refs/heads/main/Video/PUKEY_GODDESS_SHOT_TRICK/media/SC_Redrawn.mp4)
 
 <details>
 <summary>展开全片无声动图（4.2 MB）</summary>

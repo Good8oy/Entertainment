@@ -1,0 +1,6 @@
+/paths/
+/lib/
+__pycache__/
+*.mp4
+*.wav
+*.f32

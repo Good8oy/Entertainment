@@ -1,0 +1,69 @@
+desc:Ink | hn • Orchestra
+slider1:0<-18,12,0.5>Gain (dB)
+slider2:165<10,900,1>Release (ms)
+slider3:14<0,40,1>Room (%)
+in_pin:none
+out_pin:Left
+out_pin:Right
+@init
+base=20000;
+h=file_open("hn.wav");
+h>=0 ? (
+ file_riff(h,nch,fs);
+ file_mem(h,base,file_avail(h));
+ file_close(h);
+);
+drum=0;
+one=0;
+note=0;
+loop(128,
+ best=999;
+ dist=abs(note-57); dist<best ? (best=dist; note[0]=0; note[128]=95740; note[256]=57;);
+ dist=abs(note-36); dist<best ? (best=dist; note[0]=95743; note[128]=95799; note[256]=36;);
+ dist=abs(note-60); dist<best ? (best=dist; note[0]=191545; note[128]=94967; note[256]=60;);
+ dist=abs(note-50); dist<best ? (best=dist; note[0]=286515; note[128]=95767; note[256]=50;);
+ dist=abs(note-53); dist<best ? (best=dist; note[0]=382285; note[128]=95605; note[256]=53;);
+ dist=abs(note-43); dist<best ? (best=dist; note[0]=477893; note[128]=95726; note[256]=43;);
+
+ note+=1;
+);
+v0=512; ptr=0; buf=1000; room=1000000; idx=0;
+@slider
+vol=10^(slider1/20);
+rel=exp(-5/(slider2*srate*.001));
+@block
+num=pos=0;
+while(midirecv(ofs,msg,d1,d2))(
+ buf[num]=ofs;buf[num+1]=msg&240;buf[num+2]=d1;buf[num+3]=d2;num+=4;
+);
+k=0;
+@sample
+while(pos<num && buf[pos]<=k)(
+ st=buf[pos+1];n=buf[pos+2];vel=buf[pos+3];
+ st==144 && vel>0 ? (
+  v=v0+ptr*10; ptr=(ptr+1)%16;
+  v[0]=base+n[0];v[1]=n[128];v[2]=0;v[3]=32000/srate*2^((n-n[256])/12);
+  v[4]=(vel/110)^1.4;v[5]=1;v[6]=n;
+ ) : (st==128 || st==144 || (st==176 && n>=120)) ? (
+  v=v0; loop(16,
+   (st==176 || (!drum && n==v[6])) ? (v[5]=rel;);
+   v+=10;
+  );
+ );
+ pos+=4;
+);
+k+=1;v=v0;y=0;
+loop(16,
+ v[4]>.00005 ? (
+  a=v[0]+floor(v[2]);f=v[2]-floor(v[2]);
+  y+=(a[0]+f*(a[1]-a[0]))*v[4];
+  v[2]+=v[3];v[4]*=v[5];
+  v[2]>=v[1] ? v[4]=0;
+ );
+ v+=10;
+);
+y*=vol;
+l=room[idx];r=room[16000+idx2];
+room[idx]=y+r*.51;room[16000+idx2]=y+l*.49;
+idx=(idx+1)%floor(.059*srate); idx2=(idx2+1)%floor(.083*srate);
+spl0=y+l*slider3*.01;spl1=y+r*slider3*.01;

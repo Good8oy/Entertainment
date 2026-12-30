@@ -1,0 +1,16 @@
+desc:Ink | Scoring Room
+slider1:17<0,45,1>Room mix (%)
+slider2:72<35,90,1>Decay
+@init
+d1=floor(.0431*srate);d2=floor(.0557*srate);d3=floor(.0649*srate);d4=floor(.0787*srate);
+@slider
+mix=slider1*.01;feed=slider2*.005;
+@sample
+p=(spl0+spl1)*.5;
+a+=.45*(i[0]-a);b+=.45*(j[18000]-b);c+=.45*(k[36000]-c);d+=.45*(l[54000]-d);
+i[0]=spl0+feed*(a+b+c+d);
+j[18000]=spl1+feed*(a-b+c-d);
+k[36000]=p+feed*(a+b-c-d);
+l[54000]=-p+feed*(a-b-c+d);
+i=(i+1)%d1;j=(j+1)%d2;k=(k+1)%d3;l=(l+1)%d4;
+spl0+=mix*(a+c-d)*.6;spl1+=mix*(b+d-c)*.6;

@@ -1,0 +1,5 @@
+# REAPER generated working files
+*.reapeaks
+*.rpp-bak
+*.rpp-undo
+*.rpp-prox

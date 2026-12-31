@@ -1,10 +1,16 @@
 # 方舟 · 太空电梯
 
-[下载 1440p 成片](Nantianmen_v2/Nantianmen_v2_1440p.mp4) · [Blender 工程](Cinema.blend)
+## 成片预览
 
-![片尾画面](Nantianmen_v2/preview.jpg)
+**方舟 · 太空电梯**　·　1 分 46 秒　·　24 帧/秒　·　立体声
 
-影片长约 106 秒，2560 × 1440，24 fps。视频通过 Git LFS 管理。克隆仓库后执行 `git lfs pull` 获取完整视频。
+https://github.com/user-attachments/assets/b82f95fa-4211-4d2a-aff4-2516dd33635a
+
+上方可直接播放 540p 全片。查看空间站结构和片尾题字细节，可[下载 1440p 成片（647 MB）](https://github.com/Good8oy/Entertainment/raw/refs/heads/main/Video/方舟·太空电梯/Nantianmen_v2/Nantianmen_v2_1440p.mp4)。
+
+[Blender 工程](Cinema.blend) · [片尾画面](Nantianmen_v2/preview.jpg)
+
+1440p 成片通过 Git LFS 管理。克隆仓库后执行 `git lfs pull` 获取完整视频。
 
 ## 打开工程
 

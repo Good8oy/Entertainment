@@ -7,7 +7,7 @@
 | 作品 | 内容 | 观看与下载 |
 | --- | --- | --- |
 | [PUKEY GODDESS SHOT TRICK](Video/PUKEY_GODDESS_SHOT_TRICK/) | 简体中文版开场逐帧轮廓重绘，约 41 秒 | [720p 预览](Video/PUKEY_GODDESS_SHOT_TRICK/#成片预览) · [下载 1080p](https://github.com/Good8oy/Entertainment/raw/refs/heads/main/Video/PUKEY_GODDESS_SHOT_TRICK/media/SC_Redrawn.mp4) |
-| [方舟 · 太空电梯](Video/方舟·太空电梯/) | Blender 制作的太空电梯短片，约 1 分 46 秒 | [片尾画面](Video/方舟·太空电梯/Nantianmen_v2/preview.jpg) · [下载 1440p](https://github.com/Good8oy/Entertainment/raw/refs/heads/main/Video/方舟·太空电梯/Nantianmen_v2/Nantianmen_v2_1440p.mp4) |
+| [方舟 · 太空电梯](Video/方舟·太空电梯/) | Blender 制作的太空电梯短片，约 1 分 46 秒 | [540p 全片预览](Video/方舟·太空电梯/#成片预览) · [下载 1440p](https://github.com/Good8oy/Entertainment/raw/refs/heads/main/Video/方舟·太空电梯/Nantianmen_v2/Nantianmen_v2_1440p.mp4) |
 
 ## 音乐工程
 
